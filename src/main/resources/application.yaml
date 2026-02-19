@@ -1,0 +1,37 @@
+spring:
+  application:
+    name: usersapi
+  
+  # Configuración de zona horaria
+  jackson:
+    time-zone: Indian/Antananarivo
+    date-format: dd-MM-yyyy HH:mm
+
+# Configuración de encriptación
+encryption:
+  secret: "MiClaveSecretaSuperSegura2026!"
+  salt: "MiSaltPersonalizado123"
+
+# Configuración del servidor
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+springdoc:
+  api-docs:
+    enabled: true
+    path: /api-docs
+  swagger-ui:
+    enabled: true
+    path: /swagger-ui.html
+    operationsSorter: method
+    tagsSorter: alpha
+    tryItOutEnabled: true
+
+# Logging
+logging:
+  level:
+    com.santos.usersapi: DEBUG
+    org.springframework.web: INFO

@@ -1,0 +1,409 @@
+{
+    "info": {
+        "name": "Users API - Prueba Técnica",
+        "description": "Colección para probar los endpoints de la API de usuarios\n\n📌 INSTRUCCIONES:\n1. Inicia la aplicación: mvn spring-boot:run\n2. Importa esta colección en Postman\n3. Ejecuta las peticiones en orden recomendado\n\n✅ Los filtros ya están codificados correctamente (usando %2B)",
+        "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+    },
+    "item": [
+        {
+            "name": "1. Autenticación",
+            "item": [
+                {
+                    "name": "🔐 Login",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"taxId\": \"AARR990101XXX\",\n    \"password\": \"password1\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/login",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "login"
+                            ]
+                        },
+                        "description": "Autenticación de usuario usando tax_id como username"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "2. Usuarios - Consultas",
+            "item": [
+                {
+                    "name": "📋 GET - Todos los usuarios",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Obtiene todos los usuarios sin filtros"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "📋 GET - Ordenar por email",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?sortedBy=email",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sortedBy",
+                                    "value": "email"
+                                }
+                            ]
+                        },
+                        "description": "Ordena usuarios por email"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "📋 GET - Ordenar por nombre",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?sortedBy=name",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sortedBy",
+                                    "value": "name"
+                                }
+                            ]
+                        },
+                        "description": "Ordena usuarios por nombre"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "📋 GET - Ordenar por fecha",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?sortedBy=created_at",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "sortedBy",
+                                    "value": "created_at"
+                                }
+                            ]
+                        },
+                        "description": "Ordena usuarios por fecha de creación"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "🔍 GET - Filtrar (contiene) name+co+user",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?filter=name%2Bco%2Buser",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter",
+                                    "value": "name%2Bco%2Buser"
+                                }
+                            ]
+                        },
+                        "description": "Filtra usuarios que contengan 'user' en el nombre"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "🔍 GET - Filtrar (termina en) email+ew+mail.com",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?filter=email%2Bew%2Bmail.com",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter",
+                                    "value": "email%2Bew%2Bmail.com"
+                                }
+                            ]
+                        },
+                        "description": "Filtra usuarios cuyo email termine en 'mail.com'"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "🔍 GET - Filtrar (empieza con) phone+sw+555",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?filter=phone%2Bsw%2B555",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter",
+                                    "value": "phone%2Bsw%2B555"
+                                }
+                            ]
+                        },
+                        "description": "Filtra usuarios cuyo teléfono empiece con '555'"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "🔍 GET - Filtrar (exacto) tax_id+eq+AARR990101XXX",
+                    "request": {
+                        "method": "GET",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users?filter=tax_id%2Beq%2BAARR990101XXX",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ],
+                            "query": [
+                                {
+                                    "key": "filter",
+                                    "value": "tax_id%2Beq%2BAARR990101XXX"
+                                }
+                            ]
+                        },
+                        "description": "Filtra usuarios con tax_id exacto"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "3. Usuarios - Operaciones",
+            "item": [
+                {
+                    "name": "➕ POST - Crear usuario",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"nuevo@mail.com\",\n    \"name\": \"Usuario Nuevo\",\n    \"phone\": \"+525598765432\",\n    \"password\": \"MiPassword123\",\n    \"taxId\": \"NUEV990101XXX\",\n    \"addresses\": [\n        {\n            \"id\": 1,\n            \"name\": \"casa\",\n            \"street\": \"Calle Principal 123\",\n            \"countryCode\": \"MX\"\n        }\n    ]\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Crea un nuevo usuario"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "✏️ PATCH - Actualizar usuario",
+                    "request": {
+                        "method": "PATCH",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"name\": \"Nombre Actualizado\",\n    \"phone\": \"+525511111111\"\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users/{{user_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{user_id}}"
+                            ]
+                        },
+                        "description": "Actualiza parcialmente un usuario (requiere variable user_id)"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "❌ DELETE - Eliminar usuario",
+                    "request": {
+                        "method": "DELETE",
+                        "header": [],
+                        "url": {
+                            "raw": "{{base_url}}/users/{{user_id}}",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users",
+                                "{{user_id}}"
+                            ]
+                        },
+                        "description": "Elimina un usuario por ID (requiere variable user_id)"
+                    },
+                    "response": []
+                }
+            ]
+        },
+        {
+            "name": "4. Pruebas de validación",
+            "item": [
+                {
+                    "name": "⚠️ POST - Tax ID inválido",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"test@mail.com\",\n    \"name\": \"Test\",\n    \"phone\": \"5551234567\",\n    \"password\": \"password123\",\n    \"taxId\": \"INVALIDO\",\n    \"addresses\": []\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Debe retornar 400 Bad Request - RFC inválido"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "⚠️ POST - Teléfono inválido",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"test@mail.com\",\n    \"name\": \"Test\",\n    \"phone\": \"12345\",\n    \"password\": \"password123\",\n    \"taxId\": \"TEST990101XXX\",\n    \"addresses\": []\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Debe retornar 400 Bad Request - Teléfono inválido"
+                    },
+                    "response": []
+                },
+                {
+                    "name": "⚠️ POST - Contraseña corta",
+                    "request": {
+                        "method": "POST",
+                        "header": [
+                            {
+                                "key": "Content-Type",
+                                "value": "application/json"
+                            }
+                        ],
+                        "body": {
+                            "mode": "raw",
+                            "raw": "{\n    \"email\": \"test@mail.com\",\n    \"name\": \"Test\",\n    \"phone\": \"5551234567\",\n    \"password\": \"pass\",\n    \"taxId\": \"TEST990101XXX\",\n    \"addresses\": []\n}"
+                        },
+                        "url": {
+                            "raw": "{{base_url}}/users",
+                            "host": [
+                                "{{base_url}}"
+                            ],
+                            "path": [
+                                "users"
+                            ]
+                        },
+                        "description": "Debe retornar 400 Bad Request - Contraseña debe tener al menos 8 caracteres"
+                    },
+                    "response": []
+                }
+            ]
+        }
+    ],
+    "variable": [
+        {
+            "key": "base_url",
+            "value": "http://localhost:8080",
+            "type": "string"
+        },
+        {
+            "key": "user_id",
+            "value": "",
+            "type": "string"
+        }
+    ]
+}
